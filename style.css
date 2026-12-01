@@ -5,9 +5,13 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth; /* Smooth Scroll */
+}
+
 body {
     font-family: 'Poppins', sans-serif;
-    background-color: #1a1512; /* Deep Coffee Brown */
+    background-color: #1a1512;
     color: #f4f1ea;
     overflow-x: hidden;
 }
@@ -24,6 +28,7 @@ body {
     top: 0;
     z-index: 1000;
     backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(230, 194, 143, 0.1);
 }
 
 .logo {
@@ -56,9 +61,12 @@ body {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
-    transition: transform 0.3s;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
-.btn-whatsapp:hover { transform: scale(1.05); }
+.btn-whatsapp:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+}
 
 /* Hero Section */
 .hero {
@@ -67,8 +75,7 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    /* Background Image with Dark Overlay */
-    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1920&auto=format&fit=crop') center/cover;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1920&auto=format&fit=crop') center/cover fixed; /* Fixed background for parallax feel */
 }
 
 .hero-content h1 {
@@ -92,12 +99,13 @@ body {
     border-radius: 5px;
     text-decoration: none;
     font-weight: 600;
-    transition: background 0.3s, transform 0.3s;
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
     display: inline-block;
 }
 .btn-primary:hover {
     background: #c9a472;
     transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(230, 194, 143, 0.3);
 }
 
 /* Menu Section */
@@ -128,9 +136,10 @@ body {
     box-shadow: 0 10px 30px rgba(0,0,0,0.3);
     transition: transform 0.4s ease, box-shadow 0.4s ease;
     cursor: pointer;
+    position: relative;
 }
 
-/* Image Animation on Hover */
+/* Hover Animation for Card */
 .menu-card:hover {
     transform: translateY(-10px);
     box-shadow: 0 15px 40px rgba(230, 194, 143, 0.2);
@@ -139,6 +148,7 @@ body {
 .img-container {
     height: 250px;
     overflow: hidden;
+    position: relative;
 }
 
 .img-container img {
@@ -148,12 +158,21 @@ body {
     transition: transform 0.5s ease;
 }
 
+/* Smooth Zoom on Hover */
 .menu-card:hover .img-container img {
-    transform: scale(1.1); /* Zoom effect */
+    transform: scale(1.1);
+}
+
+/* Cinematic Image Effect (JavaScript se trigger hoga) */
+@keyframes cinematicZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
 }
 
 .card-content {
     padding: 20px;
+    position: relative;
+    z-index: 2;
 }
 
 .card-content h3 {
@@ -226,8 +245,8 @@ footer {
 /* Responsive */
 @media (max-width: 768px) {
     .navbar { flex-direction: column; gap: 15px; padding: 15px; }
-    .nav-links { display: none; } /* Mobile par menu chhupa diya */
+    .nav-links { display: none; }
     .hero-content h1 { font-size: 2.5rem; }
     .hero-content p { font-size: 1rem; }
     .menu-section { padding: 60px 20px; }
-}
+    }
